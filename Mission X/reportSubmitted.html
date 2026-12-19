@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FixIt - Report Submitted</title>
+
+    <!-- Load the Inter font from Google Fonts. Arial is the backup if Inter cannot load. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet"/>
+
+    <!-- Load the shared CSS file for all five screens. -->
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+
+  <body class="page-submitted">
+    <div class="screen">
+      <!-- is a wrapper around everything, phone-sized box. -->
+
+
+      <header class="top-bar">
+        <a class="back-link" href="welcomeToFixIt.html">&lsaquo; Back Home</a>
+        <!-- the Back link is an <a> because it goes to another page. &lsaquo; is the arrow symbol. -->
+
+        <p class="step-count">Step 5 of 5</p>
+      </header>
+
+
+      <div class="progress">
+        <div class="progress-fill progress-fill--100"></div>
+        <!-- outer div is the grey track, inner div is the green fill. -->
+      </div>
+      <!-- closes the progress box -->
+
+
+      <main>
+        <h1>Report submitted</h1>
+
+        <p class="success-icon" aria-hidden="true">✅</p>
+
+        <p class="reference-number" id="reference-number">Reference #MR-1234</p>
+        <!-- class + id together: class="reference-number" keeps existing CSS styles working, while id="reference-number" 
+         lets document.getElementById("reference-number") find that exact line. -->
+
+        <p>Thank you. Your report has been sent to MR Council.</p>
+
+
+        <section class="next-steps">
+          <h2>What happens next</h2>
+
+
+          <!-- the 3 steps -->
+          <ol class="steps">
+            <!-- <ol> and <li> are an ordered list, because the steps happen in order (Review, then Assign, then Updates). -->
+            <li>
+              <span class="step-icon" aria-hidden="true">🔍</span><!-- Wraps each emoji as its own flex item while hiding it from screen readers -->
+              <p>
+                <strong>Review:</strong> Our team will assess your report within 1-2 days.
+              </p>
+            </li>
+
+            <li>
+              <span class="step-icon" aria-hidden="true">🔧</span>
+              <p>
+                <strong>Assign:</strong> A crew will be sent to inspect and fix
+                the issue.
+              </p>
+            </li>
+
+            <li>
+              <span class="step-icon" aria-hidden="true">📋</span>
+              <p>
+                <strong>Updates:</strong> Track progress in your submission
+                history.
+              </p>
+            </li>
+
+          </ol>
+        </section>
+
+
+        <div class="form-footer">
+          <a class="btn btn-primary" href="myReports.html"
+            >View Submission History</a>
+            
+          <a class="footer-link" href="logOut.html">Log out</a>
+        </div>
+      </main>
+    </div>
+    <!-- closes screen box -->
+
+    <script src="js/report.js"></script>
+    <script src="js/submitted.js"></script>
+  </body>
+</html>
+<!-- js/report.js holds your shared storage helpers across all five screens, and the lower one runs the interactive logic for that screen -->

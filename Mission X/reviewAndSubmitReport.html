@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FixIt - Review & Submit Report</title>
+
+    <!-- Load the Inter font from Google Fonts. Arial is the backup if Inter cannot load. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet"/>
+
+    <!-- Load the shared CSS file for all five screens. -->
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+
+  <body class="page-review">
+    <div class="screen">
+      <!-- is a wrapper around everything, phone-sized box. -->
+
+
+      <header class="top-bar">
+        <a class="back-link" href="location.html">&lsaquo; Back</a>
+        <!-- the Back link is an <a> because it goes to another page. &lsaquo; is the arrow symbol. -->
+
+        <p class="step-count">Step 4 of 5</p>
+      </header>
+
+
+      <div class="progress">
+        <div class="progress-fill progress-fill--80"></div>
+        <!-- outer div is the grey track, inner div is the green fill. In the next screen make it more. -->
+      </div>
+      <!-- closes the progress box -->
+
+      
+      <main>
+        <h1>Review and submit report</h1>
+
+        <h2>Summary</h2>
+
+        <form id="reviewAndSubmit-form" action="reportSubmitted.html">
+          <!-- A form is for sending information. The <form> tag is the container around ALL the fields and buttons that belong together, 
+            and it tells the browser what to do with them. id="reviewAndSubmit-form" is a name for the form so JavaScript can find it next 
+            mission. Action is where the browser goes when form is submitted. Without <form> wrapper, the Confirm button would do nothing. -->
+
+          <!-- SUMMARY BOX -->
+          <!-- <dl> is the list. <dt> is the label (the "term"). <dd> is the answer (the "description"). The <div> groups one pair so we can style a row. -->
+          <dl class="summary">
+            <div class="summary-row">
+              <dt>Issue:</dt>
+              <dd id="summary-issue">Pothole</dd>
+            </div>
+            <div class="summary-row">
+              <dt>Details:</dt>
+              <dd id="summary-details">Large pothole near 45 Lake Road.</dd>
+            </div>
+            <div class="summary-row">
+              <dt>Photo:</dt>
+              <dd id="summary-photo">Attached</dd>
+            </div>
+            <div class="summary-row">
+              <dt>Location:</dt>
+              <dd id="summary-location">45 Lake Road</dd>
+            </div>
+          </dl>
+
+          <!-- CHECKBOX -->
+          <!-- A checkbox always needs a label, written in the same way as the search box -->
+          <!-- type="checkbox" makes the tick box. required stops the form from being submitted until it's ticked, with no JavaScript.
+        for and id match again. Clicking the sentence ticks the box. href="#" is a placeholder for a link that goes nowhere yet. -->
+          <div class="consent">
+            <input
+              type="checkbox"
+              id="privacy-consent"
+              name="privacy_consent"
+              aria-labelledby="privacy-consent-label"
+              required
+            />
+            <!-- aria tag so screen reader reads label -->
+            <label id="privacy-consent-label" for="privacy-consent"
+              >I agree to the <a href="#">privacy policy</a> (required).</label
+            >
+          </div>
+
+          <div class="form-footer">
+            <button class="btn btn-primary" type="submit">Submit Report</button>
+            <!-- button type="submit">Submit report  is the trigger. Pressing it submits the form. -->
+            <a class="footer-link" href="welcomeToFixIt.html">Home</a>
+          </div>
+        </form>
+      </main>
+    </div>
+    <!-- closes screen box -->
+
+    <script src="js/report.js"></script>
+    <script src="js/review.js"></script>
+  </body>
+</html>
+<!-- js/report.js holds your shared storage helpers across all five screens, and the lower one runs the interactive logic for that screen -->

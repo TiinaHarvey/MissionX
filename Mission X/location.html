@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FixIt - Location</title>
+
+    <!-- Load the Inter font from Google Fonts. Arial is the backup if Inter cannot load. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet"/>
+
+    <!-- Leaflet is the free JavaScript library that makes the interactive map work, also (zoom in/out). The CSS controls how the map looks. -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""/><!-- crossorigin="" Requests the file from another domain using CORS without sending cookies or credentials. -->
+
+    <!-- Load the shared CSS file for all five screens. -->
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body class="page-location">
+    <div class="screen">
+      <!-- is a wrapper around everything, phone-sized box. -->
+
+      <header class="top-bar">
+        <a class="back-link" href="issueDetailsAndPhoto.html">&lsaquo; Back</a>
+        <!-- the Back link is an <a> because it goes to another page. &lsaquo; is the arrow symbol. -->
+
+        <p class="step-count">Step 3 of 5</p>
+      </header>
+
+      <div class="progress">
+        <div class="progress-fill progress-fill--60"></div>
+        <!-- outer div is the grey track, inner div is the green fill. In the next screen make it more. -->
+      </div>
+      <!-- closes the progress box -->
+
+      <main>
+        <h1>Where is the issue located?</h1>
+
+        <p class="intro">
+          Search for a street address, use your current location, or drag the
+          map to drop a pin (required).
+        </p>
+
+        <form id="location-form" action="reviewAndSubmitReport.html">
+          <!-- The <form> tag is the container around ALL the fields and buttons that belong together,
+               and it tells the browser what to do with them.
+               id="location-form" is a name for the form so JavaScript can find it.
+               The action is where the browser goes when the form is submitted. -->
+
+          <!-- ACCESSIBLE LOCATION SEARCH -->
+          <div class="search-field">
+            <label class="visually-hidden" for="location-search">
+              Search for a street address, suburb or landmark
+            </label>
+
+            <span class="search-icon" aria-hidden="true">🔍</span>
+
+            <input
+              class="input"
+              id="location-search"
+              name="location"
+              type="search"
+              placeholder="Search street address or landmark"
+              autocomplete="off"
+              role="combobox"
+              aria-autocomplete="list"
+              aria-expanded="false"
+              aria-controls="location-suggestions"
+              aria-describedby="search-help"
+            />
+            <!-- <input type="search"> A field inside the form. It holds what the user types. -->
+
+            <p id="search-help" class="visually-hidden">
+              Start typing to see location suggestions. Use the arrow keys to
+              browse suggestions, Enter to select, and Escape to close.
+            </p>
+
+            <ul
+              id="location-suggestions"
+              class="suggestions"
+              role="listbox"
+              aria-label="Suggested locations"
+              hidden
+            ></ul>
+          </div>
+
+          <p id="search-status" class="visually-hidden" aria-live="polite"></p>
+
+          <input type="hidden" id="location-lat" name="latitude" />
+          <input type="hidden" id="location-lon" name="longitude" />
+          <!-- These fields are invisible to the user.
+               JavaScript fills them with the selected map coordinates.
+               They are passed to the Review & Submit screen when the form is submitted. -->
+
+          <!-- CURRENT LOCATION BUTTON -->
+
+          <button class="btn btn-secondary" id="locate-btn" type="button">
+            ⌖ Use my current location
+          </button>
+          <!-- This button uses the browser's Geolocation API to ask permission to access the user's location. -->
+
+          <!-- INTERACTIVE MAP -->
+
+          <div class="map-box">
+            <div
+              id="map"
+              role="region"
+              aria-label="Interactive map. Move the map to adjust the selected location."
+            ></div>
+
+            <p class="map-hint">Move map to adjust pin</p>
+          </div>
+
+          <!-- SELECTED LOCATION -->
+
+          <section class="selected-location" aria-live="polite">
+            <h2 class="selected-label">Selected location</h2>
+
+            <p class="selected-address" id="selected-address">
+              No location selected yet
+            </p>
+          </section>
+
+          <!-- FOOTER -->
+
+          <div class="form-footer">
+            <button class="btn btn-primary" type="submit">
+              Confirm location
+            </button>
+            <!-- button type="submit" triggers the form.
+                 JavaScript checks that a location has been selected before allowing submission. -->
+
+            <a class="footer-link" href="welcomeToFixIt.html">Home</a>
+          </div>
+        </form>
+      </main>
+    </div>
+    <!-- closes screen box -->
+
+    <!-- Load Leaflet before location.js because location.js needs the Leaflet library. -->
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      crossorigin=""
+    ></script>
+
+    <script src="js/report.js"></script>
+    <script src="js/location.js"></script>
+  </body>
+</html>
+<!-- js/report.js holds your shared storage helpers across all five screens, and the lower one runs the interactive logic for that screen -->

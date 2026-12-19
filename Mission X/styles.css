@@ -1,0 +1,961 @@
+/* FOR ALL 5 SCREENS
+
+   PART A = SHARED: things every screen uses (colours, reset, the phone box, top bar, progress bar, buttons...)
+   PART B = SCREEN BY SCREEN: one section for each screen, in the order a person sees them:
+      SCREEN 1  Welcome            welcomeToFixIt.html         <body class="page-welcome">
+      SCREEN 2  Details & Photo    issueDetailsAndPhoto.html   <body class="page-details">
+      SCREEN 3  Location           location.html               <body class="page-location">
+      SCREEN 4  Review & Submit    reviewAndSubmitReport.html  <body class="page-review">
+      SCREEN 5  Report Submitted   reportSubmitted.html        <body class="page-submitted">
+
+   <body> CLASSES:
+   Some screens need the same thing to look DIFFERENT (for example the heading is 28px on Screen 1
+   but 26px on the others). A rule that starts with a page class, like ".page-welcome h1", only
+   applies on that screen. A rule with no page class applies to all screens.
+
+   Order does matter when two rules target the same thing and conflict. The one lower in the file wins.
+   (If two rules are NOT equally specific, the more specific one wins, wherever it is in the file.)
+
+   A shared thing is placed in Part A, and a one-screen thing is placed in that screen's section.
+/* 
+   PART A: SHARED BY ALL 5 SCREENS
+   ===================================================================== */
+
+
+/* 1. colour variables (ALL SCREENS) */
+:root {
+    --page: #ECE8DE;
+    --bg: #FAF8F3;
+    /* root means the whole page. The colours are defined here so they can be used throughout the CSS file.
+    --page: #ECE8DE; is the beige colour behind the phone box (the whole browser window).
+    --bg: #FAF8F3; is the soft white colour inside the phone box (bg is short for background). */
+    --green: #1F7A6B;
+    --text: #23403B;
+    --text-soft: #5B706B;
+    --radius: 12px;
+    --track: #E3EEE9;
+    --border: #CFE0DA;
+    --white: #FFFFFF;
+    --mint: #EAF4F0;
+    --green-dark: #1A5E53;
+}
+
+
+
+
+/* 2. RESET (ALL SCREENS) */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+/* * means every element on the page. *::before and *::after mean the invisible extra pieces 
+CSS can add before and after an element. 
+box-sizing: border-box; means that the width and height of an element includes padding and border, but not margin.
+With border-box, the padding and border are counted inside the width, so a 100% box stays at 100%. 
+This matters for your textarea and buttons later. */
+
+
+
+
+/* 3. PAGE (ALL SCREENS) */
+body {
+  margin: 0;
+  font-family: "Inter", Arial, sans-serif; /* Arial is the backup if Inter can't load */
+  font-size: 16px;
+  color: var(--text);
+  background: var(--page);
+}
+
+
+
+
+/* 4. SCREEN: the phone-sized box (ALL SCREENS) */
+.screen {
+  width: 390px;
+  max-width: calc(100% - 24px);
+  min-height: 780px;
+  margin: 24px auto;
+  padding: 20px 18px;
+  background: var(--bg);
+  border-radius: 24px;
+
+  display: flex;
+  flex-direction: column;
+}
+/* .screen: a fixed 390px phone-width box. 
+margin: 24px auto puts 24px above and below and centres it horizontally (auto on the sides does the centering). */
+
+
+
+/* 5. MAIN: the area under the progress bar (ALL SCREENS) */
+main {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+/* main grows to fill the leftover height, which lets the footer button sit at the bottom */
+
+
+/* SCREENS 2, 3 and 4 also have a <form> inside <main>.
+   :is( ... ) means "any of these screens". Screen 1 is left out on purpose, and Screen 5 has no form. */
+:is(.page-details, .page-location, .page-review) main form {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+/* These two grow to fill the leftover height of the screen,
+   which lets the Continue button/Submit report button sit at the bottom. */
+
+
+
+
+/* 6. TOP BAR: Back link + "Step X of 5" (ALL SCREENS) */
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.back-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-soft);
+  text-decoration: none;
+}
+
+.step-count {
+  font-size: 14px;
+  color: var(--text-soft);
+  margin: 0;
+}
+
+
+
+/* 7. PROGRESS BAR (ALL SCREENS): each screen uses its own --number */
+.progress {
+    height: 6px;
+    background: var(--track);
+    border-radius: 3px;
+    margin: 12px 0 24px;
+}
+
+.progress-fill {
+    height: 100%;
+    background: var(--green);
+    border-radius: 3px;
+}
+
+.progress-fill--20 {
+    width: 20%; /* Screen 1 */
+}
+
+.progress-fill--40 {
+    width: 40%; /* Screen 2 */
+}
+
+.progress-fill--60 {
+    width: 60%; /* Screen 3 */
+}
+
+.progress-fill--80 {
+    width: 80%; /* Screen 4 */
+}
+
+.progress-fill--100 {
+    width: 100%; /* Screen 5 */
+}
+
+
+
+/* 8. HEADING h1 (ALL SCREENS). Screens 1 and 5 change it in their own sections below */
+h1 {
+  font-size: 26px;
+  margin: 0 0 8px;
+  line-height: 1.25;
+}
+
+
+
+/* 9. FORM PIECES used on more than one screen */
+
+/* .form-label: bold label above a field. Used on Screen 2 (Issue Details, Add a Photo) and Screen 3 */
+.form-label {
+    display: block;
+    font-weight: 700;
+    margin: 18px 0 6px;
+    padding: 0;
+}
+
+/* .visually-hidden: used on Screen 1 (dropdown label) and Screen 3 (search label) */
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+/* The label shrinks to a 1px dot that no one sees, but screen readers still read it. This pattern is standard */
+
+/* .input: the white rounded box used by the dropdown (Screen 1) and the search box (Screen 3).
+   Each screen adds its own extras in its own section below. */
+.input {
+    width: 100%;
+    padding: 12px;
+    font: inherit;
+    color: var(--text);
+    background: var(--white);
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.input:focus {
+    outline: 3px solid var(--border);
+    border-color: var(--green);
+}
+
+
+
+
+/* 10. BUTTONS (ALL SCREENS) */
+.btn {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    font: inherit;
+    font-weight: 700;
+    border: 0;
+    border-radius: var(--radius);
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+}
+
+/* .btn-primary: the green button (Continue, Confirm location, Submit Report, View Submission History) */
+.btn-primary {
+    background: var(--green);
+    color: var(--white);
+}
+
+.btn-primary:hover {
+    background: var(--green-dark);
+}
+
+/* .btn-secondary: the mint button with a green border.
+   Screen 1: "View my reports and council updates". Screen 3: "Use my current location" */
+.btn.btn-secondary { /* Had to name .btn.btn to keep logical order & to keep secondary button's dark green border show since usually the rule lower down "wins" */
+    background: var(--mint);
+    color: var(--green-dark);
+    border: 2px solid var(--green);
+}
+
+.btn.btn-secondary:hover {
+    background: var(--track);
+}
+
+/* tab users see log out  */
+.btn:focus-visible,
+.back-link:focus-visible,
+.footer-link:focus-visible {
+    outline: 3px solid var(--green);
+    outline-offset: 2px;
+}
+
+
+
+
+/* 11. FOOTER BLOCK: green button + Home link, pinned to the bottom (SCREENS 2, 3, 4 and 5)
+   :is( ... ) means "any of these screens". Screen 1 (Welcome) is left out on purpose because its
+   buttons are NOT pinned to the bottom. It has its own footer rule in the Screen 1 section. */
+:is(.page-details, .page-location, .page-review, .page-submitted) .form-footer {
+    margin-top: auto; /* pushes the footer to the bottom of the screen */
+    display: flex; /* needed so align-self: center works on the link */
+    flex-direction: column;
+    padding-top: 20px;
+    padding-bottom: 4px; /* this number sets how high the green button sits: bigger = higher */
+}
+
+:is(.page-details, .page-location, .page-review, .page-submitted) .form-footer .btn {
+    margin-bottom: 0; /* cancels the gap under .btn so every screen matches */
+    line-height: 22px; /* gives every green button the same height */
+}
+
+:is(.page-details, .page-location, .page-review, .page-submitted) .footer-link {
+    align-self: center; /* centres, and shrinks it to fit the text */
+    margin-top: 8px; /* gap between the green button and the link */
+    padding: 4px 12px;
+    line-height: 22px;
+    color: var(--text-soft);
+}
+/* HOW TO MAKE HOVER WORK ON ONLY LOG OUT LINK WIDTH? */
+/* align-self: center makes the link only as wide as its text, so the hover doesn't stretch across the screen */
+
+:is(.page-details, .page-location, .page-review, .page-submitted) .footer-link:hover {
+    color: var(--green-dark);
+    background: var(--track);
+    border-radius: var(--radius);
+}
+
+
+/* PART B: SCREEN BY SCREEN
+   ===================================================================== */
+
+
+/* SCREEN 1: WELCOME (welcomeToFixIt.html)  <body class="page-welcome">
+   ===================================================================== */
+/*.page-welcome h1 is more specific than plain h1, so it wins on the Welcome screen no matter where it sits in the file. 
+That is how five files could become one without the screens fighting each other.*/
+/* Only this screen has extra line spacing */
+.page-welcome {
+  line-height: 1.4; /* space between lines of text: 1.4 times the font size, WANT TO WORK ON THIS LATER */
+}
+
+/* -- Top bar and progress: this screen has no Back link, so the spacing is different -- */
+.page-welcome .top-bar {
+  margin-bottom: 0;
+}
+
+.page-welcome .step-count {
+  margin: 0 0 33px auto; /* An auto margin soaks up all the free space on its side, shoves text to right. */
+}
+
+.page-welcome .progress {
+    margin: 0px 0 34px;
+}
+
+/* -- Heading "Welcome to FixIt!" with the hand logo -- */
+.page-welcome h1 {
+  text-align: center;
+  font-size: 28px;
+  margin: 0 0 20px; /* top, sides, bottom: the last number is the space under the heading */
+}
+
+.logo-icon {
+  display: inline;           /* sits on the same line as the text */
+  height: 1.5em;             /* sized relative to the heading text */
+  width: auto;
+  margin-left: 4px;
+  vertical-align: middle;    /* lines the icon up with the text */
+}
+
+.page-welcome .intro {
+  margin: 16px 0;
+  font-size: 16px;
+  color: var(--text-soft);
+}
+
+.page-welcome h2 {
+  font-size: 18px;
+  margin: 32px 0 14px; /* top, sides, bottom */
+  line-height: 1.25;
+}
+
+.page-welcome .helper-text {
+  margin: 0 0 14px;
+  color: var(--text-soft);
+}
+
+/* -- My reports and updates BUTTON -- */
+.page-welcome .btn.btn-secondary {
+    padding: 11px;
+}
+
+/* -- DIVIDER "OR" -- */
+.divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 34px 0 40px; /* space above OR, and space below it */
+    font-weight: 700;
+    color: var(--text-soft);
+}
+
+.divider::before,   /* ::before and ::after make an invisible extra box before and after the word. */
+.divider::after {   /* flex: 1 makes the two boxes share the space equally, so you get a line on each side of "OR". */
+    content: "";          /* needed, or nothing appears */
+    flex: 1;              /* each line grows to fill the leftover space */
+    height: 1px;
+    background: var(--border);
+}
+
+
+
+/* -- FORM FIELDS: the issue type dropdown -- */
+.page-welcome .input {
+    cursor: pointer;
+    appearance: none;          /* removes the browser's own arrow so we can add a thinner one */
+    padding-right: 44px;       /* room for the arrow */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%235B706B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); /*the dropdown arrow */
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+}
+
+
+select:invalid {
+    color: var(--text-soft);   /* grey until an issue type has been chosen */
+}
+
+
+/* =============================================================================================== */
+/* -- OTHER ISSUE FIELD: the box that appears when "Other" is chosen in the dropdown --
+   It starts hidden (the hidden attribute in the HTML). Do not give .other-field a display
+   rule, or hidden would stop working. */
+.other-field {
+    margin-top: 16px; /* space between the dropdown and this box */
+}
+
+.other-field label {
+    display: block; /* puts the label on its own line above the box */
+    font-weight: 700;
+    margin: 0 0 6px;
+}
+
+.other-field .input {
+    cursor: text; /* the dropdown shows a pointing hand, but a typing box shows the text cursor */
+    padding-right: 12px; /* the dropdown needs room for its arrow, a typing box doesn't */
+    background-image: none; /* removes the dropdown arrow picture, which only belongs on the dropdown */
+}
+/* ================================================================================================= */
+
+
+
+/* -- Continue BUTTON -- */
+.page-welcome .form-footer {
+    padding-top: 30px; /* space between the dropdown and Continue */
+    padding-bottom: 40px;
+}
+
+
+
+/* SCREEN 2: DETAILS & PHOTO (issueDetailsAndPhoto.html)  <body class="page-details">
+   ===================================================================== */
+
+.textarea-wrap {
+    position: relative; /* this is needed so the mic can be positioned relative to the textarea */
+}
+/* This is invisible on its own, but it lets the mic button sit inside the box. */
+
+textarea {
+    /* a dot is for a class (.mic-btn), a # is for an id, and a plain name is for a tag (h1, textarea, body). */
+    width: 100%;
+    height: 130px;
+    padding: 12px;
+    padding-right: 44px; /* room for the mic */
+    font: inherit; /*because form fields don't inherit font styles by default, 
+    this makes the textarea use the same font as the rest of the page */
+    color: var(--text);
+    background: var(--white);
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    resize: none; /*removes the drag handle */
+}
+
+.mic-btn {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.char-count {
+    text-align: right;
+    font-size: 13px;
+    color: var(--text-soft);
+    margin: 4px 0 0;
+}
+/* Why position: relative and absolute go together: absolute positions an element relative to its nearest parent that has position set. 
+Because .textarea-wrap has position: relative, the mic's right: 10px; bottom: 10px; means "10px from the corner of the textarea box". 
+Without the relative parent, the mic would fly to the corner of the whole page. */
+
+.photo-fieldset { /* removes the default box browsers draw around fieldsets */
+    border: 0;
+    padding: 0;
+    margin: 0;
+}
+
+.photo-options {
+    display: flex;
+    gap: 12px;
+}
+
+.photo-tile {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* to stack emoji above the text */
+    gap: 6px;
+    padding: 18px 8px;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--green);
+    background: var(--mint);
+    border: 2px dashed var(--green);
+    border-radius: var(--radius);
+    cursor: pointer;
+}
+
+.photo-tile:hover {
+    background: var(--track);
+}
+
+.photo-icon {
+    font-size: 24px;
+}
+
+.page-details .helper-text {
+    font-size: 14px;
+    color: var(--text-soft);
+    margin: 12px 0 0;
+}
+
+/* On this screen every button leaves a 12px gap underneath (the footer button cancels it in PART A, section 11) */
+.page-details .btn {
+    margin-bottom: 12px;
+}
+
+/* keyboard focus styles: these are the outlines that appear when you tab to a button or textarea.*/
+textarea:focus { 
+    outline: 3px solid var(--border); 
+    border-color: var(--green); }
+
+
+
+
+/* SCREEN 3: LOCATION (location.html)  <body class="page-location">
+   ===================================================================== */
+
+.page-location .intro {
+    margin: 0 0 16px;
+    font-size: 15px;
+    color: var(--text-soft);
+}
+
+/* -- "Use my current location" BUTTON -- */
+/* On this screen every button leaves a 12px gap underneath (the footer button cancels it in PART A, section 11) */
+.page-location .btn {
+    margin-bottom: 12px;
+}
+
+.page-location .btn-secondary {
+    margin-top: 10px;
+}
+
+/* CURRENT LOCATION BUTTON */
+
+.page-location #locate-btn {
+    margin-top: 10px; /* space above the Use my current location button */
+    margin-bottom: 0; /* cancels the 12px gap under the button, so the map sits closer */
+}
+
+
+/* SEARCH BUTTON */
+
+.page-location #search-btn {
+    margin-top: 10px;
+}
+/* Adds space above the Search address button. */
+
+/* LOCATION SEARCH SUGGESTIONS */
+
+.search-field {
+    position: relative; /* so the icon can sit inside it */
+    z-index: 1100;
+}
+
+.search-icon {
+    position: absolute;
+    top: 50%;
+    left: 12px;
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+.page-location .input {
+    padding-left: 40px; /* room for the magnifying glass icon */
+}
+/* Leaves space for the magnifying glass inside the search box. */
+
+/* The suggestion list appears underneath the search box */
+.suggestions {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 1200;
+
+    margin: 4px 0 0;
+    padding: 4px;
+    list-style: none;
+
+    background: var(--white);
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+
+    max-height: 180px;
+    overflow-y: auto;
+}
+
+.suggestions[hidden] {
+    display: none;
+}
+
+.suggestion-option {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--white);
+    color: var(--text);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.suggestion-option:hover,
+.suggestion-option:focus,
+.suggestion-option.active {
+    background: var(--mint);
+    outline: 2px solid var(--green);
+    outline-offset: -2px;
+}
+
+
+/* MAP CONTAINER */
+
+.map-box,
+.page-location .map-box {
+    position: relative;
+    width: 100%;
+    height: 200px;
+    margin-top: 12px;
+    overflow: hidden;
+    background: var(--track);
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+}
+/* position: relative allows the instruction label to sit on top of the map.
+   overflow: hidden keeps the map inside its rounded corners. */
+
+
+/* THE INTERACTIVE MAP */
+
+#map,
+.page-location #map {
+    width: 100%;
+    height: 100%; /* Leaflet needs the box to have a height */
+    min-height: 180px;
+    z-index: 1;
+    border-radius: 10px;
+}
+/* Leaflet needs a container with a defined height and width.
+   The map fills the available space inside .map-box. */
+
+.map-box img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* crops the backup picture to fit the box instead of squashing it */
+}
+
+/* MAP INSTRUCTION LABEL */
+
+.map-hint,
+.page-location .map-hint {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 500;
+    margin: 0;
+    padding: 6px 12px;
+    font-size: 12px;
+    color: var(--text);
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    pointer-events: none;
+}
+/* z-index keeps the instruction above the map.
+   pointer-events: none means the label does not interfere with map clicks. */
+
+/* SELECTED LOCATION */
+
+.selected-location,
+.page-location .selected-location {
+    margin-top: 12px;
+    padding: 12px 14px;
+    background: var(--mint);
+    border-radius: var(--radius);
+}
+
+.selected-label,
+.page-location .selected-label {
+    margin: 0 0 6px;
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--text-soft);
+}
+
+.selected-address,
+.page-location .selected-address {
+    margin: 0;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+/* overflow-wrap: anywhere means a long address can wrap onto another line
+   instead of running outside the phone screen. */
+
+.selected-note,
+.page-location .selected-note {
+    margin: 6px 0 0;
+    font-size: 12px;
+    color: var(--text-soft);
+}
+
+/* LEAFLET MAP FONT */
+
+.page-location .leaflet-container {
+    font-family: "Inter", Arial, sans-serif;
+    border-radius: 10px;
+}
+/* Makes Leaflet's own map controls use the same typography as FixIt. */
+
+
+
+
+/* SCREEN 4: REVIEW & SUBMIT (reviewAndSubmitReport.html)  <body class="page-review">
+   ===================================================================== */
+
+.page-review h2 {
+  font-size: 16px;
+  margin: 20px 0 0;
+  line-height: 1.25;
+}
+/* BOX UNDERNEATH "Summary" */
+.summary {
+    margin: 10px 0 0;
+    padding: 16px;
+    background: var(--white);
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.summary-row {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.summary-row:last-child {
+    margin-bottom: 0;
+}
+/* :last-child means "only the last row inside its parent" */
+
+dt {
+    font-weight: 700;
+    min-width: 80px;
+    flex-shrink: 0;
+}
+
+/* -- Long answers wrap instead of running off the box -- */
+dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+/* .summary-row puts the label and answer side by side.
+dt makes the labels bold and gives them the same width, so answers line up in a column.
+dd removes the default indent browsers add. */
+
+/* -- Privacy policy checkbox -- */
+.consent {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 32px;
+}
+
+.consent input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+}
+
+
+
+
+/* SCREEN 5: REPORT SUBMITTED (reportSubmitted.html)  <body class="page-submitted">
+   ===================================================================== */
+
+/* -- Back Home link: on this screen it is underlined, and has a hover effect -- */
+.page-submitted .back-link {
+  text-decoration: underline;
+}
+
+.page-submitted .back-link:hover {
+    color: var(--green-dark);
+    background: var(--track);
+    border-radius: var(--radius);
+}
+
+.page-submitted h1 {
+  text-align: center;
+}
+
+.success-icon {
+    margin: 8px 0;
+    font-size: 40px;
+    text-align: center;
+}
+
+.reference-number {
+    background: var(--track);
+    padding: 8px;
+    margin: 12px 0 16px;
+    border-radius: 8px;
+    text-align: center;
+    font-weight: bold;
+}
+
+/* -- "What happens next" card -- */
+.page-submitted h2 {
+  font-size: 18px;
+  margin: 24px 0 30px; /* top, sides, bottom */
+  line-height: 1.25;
+}
+
+.page-submitted .next-steps h2 {
+    margin-top: 0;        /* the card's padding already makes the space above */
+}
+
+.next-steps {
+    margin-top: 14px;
+    padding: 16px;
+    background: var(--white);
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.steps {
+    margin: 0;
+    padding: 0;
+    list-style: none; /* removes the numbers and indent */
+}
+/* HOW TO GET ICONS AT THE START OF TEXT IN h2's paragraphs? */
+.steps li {
+    display: flex; /* puts the icon and paragraph side by side. */
+    gap: 14px; /* space between icons and text */
+    align-items: flex-start; /* decides where the icon sits vertically when the two pieces are different heights. 
+    Icon sits at top, level with first line of text. looks like a bullet point. */
+    margin-bottom: 36px; /* space between paragraphs/text rows */
+}
+
+.steps li:last-child {
+    margin-bottom: 0;     /* no extra gap at the bottom of the card */
+}
+
+.steps p {
+    margin: 0;
+}
+
+.step-icon {
+    font-size: 24px;
+}
+
+
+
+/* KEYBOARD ACCESSIBILITY (ALL SCREENS) */
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+a:focus-visible {
+    outline: 3px solid var(--green);
+    outline-offset: 3px;
+}
+/* Makes the selected button or field visible when someone navigates using a keyboard. */
+
+
+
+
+/* --------------------------------------- */
+/* ========= RESPONSIVE DESIGN - @media queries ========== */
+/* --------------------------------------- */
+
+/* Smaller phones */
+
+@media (max-width: 430px) {
+
+    .screen {
+        width: calc(100% - 24px);
+        min-height: calc(100vh - 24px);
+        min-height: calc(100dvh - 24px);
+        margin: 12px auto;
+        padding: 20px 16px;
+    }
+
+    .map-box,
+    .page-location .map-box {
+        height: 180px;
+    }
+
+}
+/* calc() allows the phone box to fit the available screen width.
+   This prevents horizontal scrolling on smaller phones. */
+
+/* Very narrow phones (e.g. 320px-360px) */
+
+@media (max-width: 360px) {
+
+    .screen {
+        padding: 16px 12px;
+    }
+
+    h1,
+    .page-welcome h1 {
+        font-size: 23px;
+    }
+
+    .photo-options,
+    .summary-row {
+        flex-direction: column;
+        gap: 6px;
+    }
+
+}
+
+/* Tablets and larger screens */
+
+@media (min-width: 768px) {
+
+    .screen {
+        width: 460px;
+        padding: 28px 24px;
+    }
+
+    .map-box,
+    .page-location .map-box {
+        height: 240px;
+    }
+
+}
+/* The map becomes taller on larger screens. */
+
+/* Desktop screens */
+
+@media (min-width: 1024px) {
+
+    .screen {
+        width: 520px;
+        margin: 36px auto;
+    }
+
+}

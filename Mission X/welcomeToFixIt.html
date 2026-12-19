@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FixIt - Welcome to FixIt!</title>
+
+    <!-- Inter font from Google Fonts. Arial is the backup if it can't load -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+
+    <link rel="stylesheet" href="styles.css" /><!-- Loads the shared CSS file for all five screens. -->
+  </head>
+
+  <body class="page-welcome">
+    <div class="screen"><!-- is a wrapper around everything, phone-sized box. @media breakpoints: Starts as a 390px phone-sized box, widens to 460px on tablets (768px+) & 520px on desktop screens (1024px+).-->
+
+      <header class="top-bar">
+        <p class="step-count">Step 1 of 5</p>
+      </header>
+
+      
+      <div class="progress">
+        <div class="progress-fill progress-fill--20"></div>
+        <!-- outer div is the grey track, inner div is the green fill. -->
+      </div> <!-- closes the progress bar box -->
+
+
+      <main>
+
+        <h1>
+          Welcome to FixIt!
+          <img class="logo-icon" src="images/FixIt.svg" alt="" />
+          <!-- alt="" empty because the icon is decoration, so screen readers skip it instead of announcing a filename-->
+        </h1>
+
+        <p class="intro">Here you can report an issue, view an earlier one, or check on updates.</p>
+        <!-- adding class="..." on a <p> tag is for styling its look and spacing in CSS. Multiple <p> tags can share the same class -->
+
+        <h2>Report a new issue</h2>
+
+        <p class="helper-text">Choose the category that best matches the problem so we can send it to the right council team.</p>
+          <!-- In styles.css, rules like .page-welcome .intro and .page-welcome .helper-text give those paragraphs softer color
+          (var(--text-soft)) and specific margins without changing every other <p> across all five screens. -->
+
+        
+            <form action="issueDetailsAndPhoto.html">
+          <!-- ("select issue type" dropdown) form that sends the user to Screen 2 (issueDetailsAndPhoto.html) only after they pick a category. -->
+
+          <label class="visually-hidden" for="issue-type">Select issue type (required)</label>
+          <!-- Connects the text "Select issue type (required)"" to the dropdown whose id is issue-type. 
+           The visually-hidden class hides it from sighted users while keeping it readable for screen readers. -->
+        
+          <select class="input" id="issue-type" name="issue_type" required><!-- Builds dropdown menu. id="issue-type" lets both <label for="..."> and js/welcome.js find it. name="issue_type" sets field name sent in form submission,"required" stops form from submitting until option picked. -->
+            <option value=""disabled selected>Select issue type (required)</option><!-- ". selected" makes it show first, disabled stops user from re-picking it, empty value="" works with required so the browser treats it as unanswered -->
+            <option value="pothole">Pothole or road damage</option>
+            <option value="tree">Fallen tree or overgrown branches</option>
+            <option value="rubbish">Rubbish or illegal dumping</option>
+            <option value="light">Broken streetlight or footpath</option>
+            <option value="graffiti">Graffiti or vandalism</option>
+            <option value="trolley">Shopping trolley</option>
+            <option value="other">Other</option><!-- picking value="other" triggers toggleOtherField()to show extra description box -->
+          </select>
+<!-- ============================================ -->
+          <!-- OTHER ISSUE FIELD -->
+          <div class="other-field" id="other-field" hidden>
+
+              <label for="other-description">
+                  Please describe the issue (required)
+              </label>
+
+              <input
+                  class="input"
+                  type="text"
+                  id="other-description"
+                  name="other_description"
+                  placeholder="Enter your issue"
+                  maxlength="100"
+              />
+
+          </div>
+<!-- ============================================= -->
+
+          <div class="form-footer">
+            <button class="btn btn-primary" type="submit">Continue</button>
+            <!-- a button, because it sends the chosen issue type -->
+          </div>
+        </form>
+
+        <p class="divider">OR</p>
+
+        <a class="btn btn-secondary" href="myReports.html">View my reports and council updates</a>
+        <!-- Link that looks like a button, navigates to another page instead of submitting form data or triggering an in-page action-->
+
+      </main>
+    </div>
+    <!-- closes screen box -->
+
+     <script src="js/report.js"></script>
+     <script src="js/welcome.js"></script>
+  </body>
+</html>
+<!-- js/report.js holds your shared storage helpers across all five screens, and the lower one runs the interactive logic for that screen -->
+ <!-- <script> tags already sit right before </body> at the very bottom every page, work with or without "defer" -->

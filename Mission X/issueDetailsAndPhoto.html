@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FixIt - Issue Details & Photograph</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <!-- Load the Inter font from Google Fonts. Arial is the backup if Inter cannot load. -->
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="styles.css" />
+    <!-- Loads the shared CSS file for all five screens. -->
+  </head>
+
+  <body class="page-details">
+    <div class="screen">
+      <!-- is a wrapper around everything, phone-sized box. @media breakpoints: Starts as a 390px phone-sized box, widens to 460px on tablets (768px+) & 520px on desktop screens (1024px+).-->
+
+      <header class="top-bar">
+        <a class="back-link" href="welcomeToFixIt.html">&lsaquo; Back</a
+        ><!-- the Back link is an <a> because it goes to another page. &lsaquo; is the arrow symbol. -->
+        <p class="step-count">Step 2 of 5</p>
+      </header>
+
+      <div class="progress">
+        <div class="progress-fill progress-fill--40"></div>
+        <!-- outer div is the grey track, inner div is the green fill. In the next screen make it 60. -->
+      </div>
+      <!-- closes the progress box -->
+
+      <main>
+        <h1>Tell us more about the issue</h1>
+        <form id="details-form" action="location.html">
+          <!-- labels, fields, and button go here -->
+          <label class="form-label" for="details">Issue Details</label
+          ><!-- naming the input box so sighted users & screen readers know what to type into it. -->
+          <div class="textarea-wrap">
+            <!-- "for" (above) and "id" (below) need to match. Pairing them links the title to the box so clicking "Issue Details" puts the typing cursor straight inside the white box -->
+            <textarea
+              id="details"
+              name="details"
+              maxlength="500"
+              placeholder="Describe what happened, size of issue, or any safety hazards ..."
+            ></textarea>
+            <!-- The white typing box itself (also called a form field or control). "name:details" is the name the form uses to send data, not what the user sees -->
+            <button
+              class="mic-btn"
+              id="mic-btn"
+              type="button"
+              aria-label="Speak your description"
+            >
+              <!-- type="button" on the mic: a button inside a form is a "submit" button by default. This stops it from submitting the form when clicked -->
+              <!-- aria-label: the button has no text, so this gives screen readers a name for it. -->
+              🎤
+            </button>
+          </div>
+
+          <p class="char-count" id="char-count">0/500</p>
+          <!-- character counter -->
+
+
+          <!-- This block groups the Take photo/Upload photo buttons under one accessible heading, links them to two hidden 
+           file pickers, and announces photo updates to screen readers. -->
+          <fieldset class="photo-fieldset">
+            <legend class="form-label">Add a Photo (required)</legend> <!-- Acts like a <label>, except it names the entire <fieldset> group instead of one single input box -->
+            <div class="photo-options">
+              <button class="photo-tile" id="take-photo-btn" type="button">
+                <span class="photo-icon">📷</span> <!-- The span makes the emoji a separate item, so the column layout and gap: 6px can now do their work. -->
+                Take photo
+              </button>
+              
+              <button class="photo-tile" id="upload-photo-btn" type="button">
+                <span class="photo-icon">📁</span>
+                Upload photo
+              </button>
+            </div>
+
+            <input
+              type="file"
+              id="take-photo-input"
+              accept="image/*" 
+              capture="environment"
+              hidden
+            />
+            <input
+              type="file"
+              id="upload-photo-input"
+              accept="image/*"
+              multiple
+              hidden
+            />
+            <p class="helper-text" id="photo-status" aria-live="polite">
+              No photos added yet.
+            </p>
+            <!-- accept="image/*" means only image files can be selected.  
+                 Screen readers announce photo count updates automatically. -->
+          </fieldset>
+
+
+          <p class="helper-text">
+            Photos help the team find and fix the issue faster (max 3 photos).
+          </p>
+
+          <div class="form-footer">
+            <button class="btn btn-primary" type="submit">Continue</button>
+            <a class="footer-link" href="welcomeToFixIt.html">Home</a>
+          </div>
+          
+        </form>
+      </main>
+    </div>
+    <!-- closes screen box -->
+    <script src="js/report.js"></script>
+    <script src="js/details.js"></script>
+  </body>
+</html>
+<!-- js/report.js holds your shared storage helpers across all five screens, and the lower one runs the interactive logic for that screen -->
